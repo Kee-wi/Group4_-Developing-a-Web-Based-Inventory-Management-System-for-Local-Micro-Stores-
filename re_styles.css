@@ -1,0 +1,158 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f4f6ff 0%, #94c8fd 100%);
+    background-size: cover; 
+    background-repeat: no-repeat; 
+    background-position: center; 
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Container Card */
+.container {
+    background: #e9e6e6;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    max-width: 400px;
+    width: 100%;
+}
+
+/* Header */
+.container h1 {
+    text-align: center;
+    color: #000000;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 20px;
+    margin: 0;
+}
+
+/* Form */
+form {
+    padding: 20px;
+}
+
+/* Labels & Inputs */
+label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+/* Remember Me */
+.remember-me {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+}
+
+/* Button */
+.btn-primary {
+    background-color: #858180;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    width: 100%;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: block;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.btn-primary:hover {
+    background-color: #126df5;
+}
+
+.btn-secondary {
+   background-color: #858180;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 20px;
+    width: 94%;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: block;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.btn-secondary:hover {
+    background-color: #126df5;
+    color: white;
+}
+
+/* Gender Dropdown */
+select {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+/* Social Media Buttons */
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.fa {
+    padding: 12px;
+    font-size: 20px;
+    width: 45px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.fa:hover {
+    opacity: 0.8;
+}
+
+.fa-google {
+    background-color: #d36868;
+    color: white;
+}
+
+.fa-facebook {
+    background-color: #3b5998;
+    color: white;
+}
+
+/* Social Text */
+.social-text {
+    text-align: center;
+    margin: 15px 0;
+    font-size: 0.9rem;
+    color: #555;
+}
