@@ -264,6 +264,11 @@ body {
     color: white;
 }
 
+.sales-card {
+    background: #4A90E2;
+    color: white;
+}
+
 .logout-btn {
     position: absolute;
     top: 20px;
@@ -910,28 +915,140 @@ body {
     cursor: not-allowed;
 }
 
+/* SALES QUERY STYLES */
+.sales-controls {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.date-range {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-input {
+    padding: 8px 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+.date-input:focus {
+    border-color: #007bff;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.kpi-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.kpi-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.kpi-card h3 {
+    margin-bottom: 10px;
+    color: #666;
+    font-size: 16px;
+}
+
+.kpi-card p {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+}
+
+.sales-details {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    padding: 20px;
+}
+
+.sales-details h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.sales-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sales-table th, .sales-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.sales-table th {
+    background: #f8f9fa;
+    font-weight: 600;
+}
+
+.sales-table tr:hover {
+    background: #f8f9fa;
+}
+
 /* RESPONSIVE STYLES */
 @media (max-width: 768px) {
     .checkout-container {
         flex-direction: column;
     }
-    
+
     .left-panel, .right-panel {
         flex: none;
     }
-    
+
     .inventory-header,
     .inventory-item {
         grid-template-columns: 1fr;
         text-align: center;
     }
-    
+
     .inventory-header > div {
         padding: 10px 0;
         border-bottom: 1px solid #ddd;
     }
-    
+
     .search-bar {
         width: 200px;
+    }
+
+    .sales-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .date-range {
+        flex-wrap: wrap;
+    }
+
+    .actions {
+        justify-content: center;
+    }
+
+    .kpi-section {
+        grid-template-columns: 1fr;
     }
 }

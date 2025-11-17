@@ -29,7 +29,45 @@ switch ($action) {
         break;
 
     case 'read':
-        $result = $conn->query("SELECT * FROM products ORDER BY id");
+        $filter = $_GET['filter'] ?? 'all';
+        $days = intval($_GET['days'] ?? 7);
+        $min_sales = intval($_GET['min_sales'] ?? 0);
+
+        $interval = $days > 0 ? "AND t.date >= DATE_SUB(NOW(), INTERVAL {$days} DAY)" : "";
+
+        $query = "
+            SELECT p.*,
+                   COALESCE(SUM(CASE WHEN t.date >= DATE_SUB(NOW(), INTERVAL 7 DAY) THEN ti.quantity ELSE 0 END), 0) as recent_sales_7d,
+                   COALESCE(SUM(CASE WHEN t.date >= DATE_SUB(NOW(), INTERVAL 30 DAY) THEN ti.quantity ELSE 0 END), 0) as recent_sales_30d,
+                   COALESCE(SUM(ti.quantity), 0) as total_sales
+            FROM products p
+            LEFT JOIN transaction_items ti ON p.id = ti.product_id
+            LEFT JOIN transactions t ON ti.transaction_id = t.id {$interval}
+            GROUP BY p.id
+        ";
+
+        $having = "";
+        switch ($filter) {
+            case 'sold_last_7_days':
+                $having = "HAVING recent_sales_7d > 0";
+                break;
+            case 'sold_last_30_days':
+                $having = "HAVING recent_sales_30d > 0";
+                break;
+            case 'high_sales':
+                $having = "HAVING recent_sales_30d > {$min_sales}";
+                break;
+            case 'low_stock_recent_sales':
+                $having = "HAVING p.quantity <= 5 AND recent_sales_7d > 0";
+                break;
+            default:
+                // all
+                break;
+        }
+
+        $query .= " {$having} ORDER BY p.id";
+
+        $result = $conn->query($query);
         $products = [];
         while ($row = $result->fetch_assoc()) {
             $products[] = $row;

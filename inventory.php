@@ -29,6 +29,14 @@
         <div>
             <button class="btn btn-primary" onclick="updateInventory()">Update Inventory</button>
             <button class="btn btn-secondary" onclick="showAddProductModal()">Add Product</button>
+            <input type="text" id="searchInput" placeholder="Search products..." class="search-bar">
+            <select id="filterSelect" onchange="applyFilter()" class="filter-select">
+                <option value="all">All Products</option>
+                <option value="sold_last_7_days">Sold in Last 7 Days</option>
+                <option value="sold_last_30_days">Sold in Last 30 Days</option>
+                <option value="high_sales">High Sales (>5 in 30d)</option>
+                <option value="low_stock_recent_sales">Low Stock & Recent Sales</option>
+            </select>
         </div>
         <div class="pagination-controls">
             <select id="itemsPerPageSelect" onchange="changeItemsPerPage(this.value)">
@@ -78,16 +86,24 @@
 
     <script>
         let inventory = [];
+        let filteredInventory = [];
         let editingNameId = null;
         let currentPage = 1;
         let itemsPerPage = 10;
+        let currentFilter = 'all';
 
         async function loadInventory() {
             try {
-                const response = await fetch('products_crud.php?action=read');
+                let min_sales = 0;
+                if (currentFilter === 'high_sales') {
+                    min_sales = 5;
+                }
+                const response = await fetch(`products_crud.php?action=read&filter=${currentFilter}&min_sales=${min_sales}`);
                 const data = await response.json();
                 if (data.success) {
                     inventory = data.products;
+                    filteredInventory = [...inventory];
+                    applySearch(); // Apply search after loading
                     renderInventory();
                 } else {
                     console.error('Failed to load inventory');
@@ -101,12 +117,12 @@
             const container = document.getElementById('inventoryItems');
             container.innerHTML = '';
 
-            const totalPages = Math.ceil(inventory.length / itemsPerPage);
+            const totalPages = Math.ceil(filteredInventory.length / itemsPerPage);
             currentPage = Math.min(currentPage, totalPages) || 1;
 
             const startIndex = (currentPage - 1) * itemsPerPage;
             const endIndex = startIndex + itemsPerPage;
-            const pagedItems = inventory.slice(startIndex, endIndex);
+            const pagedItems = filteredInventory.slice(startIndex, endIndex);
 
             if (inventory.length === 0) {
                 container.innerHTML = '<div style="padding: 40px; text-align: center; color: #666;">No products in inventory</div>';
@@ -345,6 +361,24 @@
 
         // Initialize
         loadInventory();
+
+        function applyFilter() {
+            currentFilter = document.getElementById('filterSelect').value;
+            currentPage = 1;
+            loadInventory();
+        }
+
+        function applySearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            filteredInventory = inventory.filter(item => item.name.toLowerCase().includes(searchTerm));
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function() {
+            applySearch();
+            currentPage = 1;
+            renderInventory();
+        });
     </script>
 </body>
 </html>

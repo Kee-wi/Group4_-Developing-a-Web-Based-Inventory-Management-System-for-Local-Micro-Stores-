@@ -25,6 +25,10 @@ if (!isset($_SESSION['user_id'])) {
         <a href="transaction.php" class="choice-card transaction-card">
             <div>Transaction</div>
         </a>
+
+        <a href="sales_query.php" class="choice-card sales-card">
+            <div>Sales Query / POS Report</div>
+        </a>
     </div>
 </body>
 </html>
